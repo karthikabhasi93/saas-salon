@@ -4,6 +4,10 @@ import Layout from './components/layout/Layout'
 import Dashboard from './pages/Dashboard/Dashboard'
 import Services from './pages/Services/Services'
 import NewService from './pages/Services/NewService'
+import Appointments from './pages/Appointment/Appointments'
+import ServiceManagement from './pages/Settings/ServiceManagement/ServiceManagement'
+import StaffManagement from './pages/Staff/StaffManagement'
+import Attendance from './pages/Staff/Attendance'
 
 function PlaceholderPage({ title }) {
   return (
@@ -37,7 +41,7 @@ const router = createBrowserRouter([
       },
       {
         path: 'appointments',
-        element: <PlaceholderPage title="Appointments" />,
+        element: <Appointments />,
       },
       {
         path: 'customers',
@@ -45,7 +49,11 @@ const router = createBrowserRouter([
       },
       {
         path: 'staff',
-        element: <PlaceholderPage title="Staff" />,
+        element: <StaffManagement />,
+      },
+      {
+        path: 'staff/attendance',
+        element: <Attendance />,
       },
       {
         path: 'payments',
@@ -59,6 +67,12 @@ const router = createBrowserRouter([
         path: 'settings',
         element: <PlaceholderPage title="Settings" />,
       },
+      {
+        path: 'settings/service-management',
+        element: <ServiceManagement />,
+      },
+
+      
     ],
   },
 ])

@@ -431,3 +431,1441 @@ body {
 .service-items {
   margin-bottom: 14px;
 }
+
+//---------------------------
+// Header section
+//--------------------------------------------------
+.header-user-button {
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  color: inherit;
+}
+
+.header-user-button::after {
+  margin-left: 4px;
+}
+
+.header-user-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f0f2f4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+}
+
+.header-user-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.header-user .dropdown-menu {
+  min-width: 170px;
+  padding: 8px;
+  border: 1px solid #e4e7ec;
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
+}
+
+.header-user .dropdown-item {
+  border-radius: 6px;
+  padding: 9px 10px;
+  font-size: 14px;
+}
+
+.header-user .dropdown-item:focus,
+.header-user .dropdown-item:hover {
+  background: #f5f7f9;
+}
+
+//----------------------------------------
+// Service settings
+//-------------------------
+.service-management-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid #e4e7ec;
+  margin-bottom: 20px;
+}
+
+.management-tab {
+  border: none;
+  background: transparent;
+  padding: 11px 18px;
+  color: #667085;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 2px solid transparent;
+}
+
+.management-tab:hover {
+  color: #344054;
+}
+
+.management-tab.active {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+}
+
+.service-management-card {
+  background: #ffffff;
+  border: 1px solid #eaecf0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.management-card-header {
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #eaecf0;
+}
+
+.management-card-header h4 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.management-card-header p {
+  margin: 0;
+  color: #667085;
+  font-size: 13px;
+}
+
+.management-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  background: #f9fafb;
+  border-bottom: 1px solid #eaecf0;
+}
+
+.management-filters .form-select {
+  width: 180px;
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+}
+
+.search-box i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #98a2b3;
+}
+
+.search-box input {
+  padding-left: 36px;
+}
+
+.management-table {
+  margin: 0;
+}
+
+.management-table th {
+  background: #f9fafb;
+  color: #667085;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.management-table td {
+  vertical-align: middle;
+  font-size: 14px;
+  color: #344054;
+}
+
+.management-table th,
+.management-table td {
+  padding: 14px 20px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-badge.active {
+  background: #ecfdf3;
+  color: #027a48;
+}
+
+.status-badge.inactive {
+  background: #f2f4f7;
+  color: #667085;
+}
+
+//---------------------------
+// Service Management Modals
+//---------------------------
+
+.template-modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(16, 24, 40, 0.45);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  z-index: 1050;
+}
+
+.template-modal {
+  width: 100%;
+  max-width: 680px;
+
+  background: white;
+
+  border-radius: 12px;
+
+  box-shadow: 0 20px 40px rgba(16, 24, 40, 0.18);
+
+  overflow: hidden;
+}
+
+.template-modal-small {
+  max-width: 500px;
+}
+
+.template-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  padding: 20px 24px;
+
+  border-bottom: 1px solid #eaecf0;
+}
+
+.template-modal-header h4 {
+  margin: 0 0 4px;
+
+  font-size: 18px;
+  font-weight: 600;
+
+  color: #101828;
+}
+
+.template-modal-header p {
+  margin: 0;
+
+  color: #667085;
+
+  font-size: 13px;
+}
+
+.modal-close-btn {
+  width: 34px;
+  height: 34px;
+
+  border: none;
+  border-radius: 6px;
+
+  background: transparent;
+
+  color: #667085;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+}
+
+.modal-close-btn:hover {
+  background: #f2f4f7;
+  color: #344054;
+}
+
+.template-modal-body {
+  padding: 24px;
+}
+
+.template-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  padding: 16px 24px;
+
+  border-top: 1px solid #eaecf0;
+}
+
+.template-modal-footer .btn {
+  min-width: 110px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+}
+
+.duration-input {
+  display: flex;
+  gap: 8px;
+}
+
+.duration-input .form-control {
+  flex: 1;
+}
+
+.duration-input .form-select {
+  width: 120px;
+}
+
+//----------- for side bar menu
+.nav-sub-item {
+  margin-left: 14px;
+  padding-left: 14px;
+  min-height: 42px;
+  font-size: 14px;
+}
+
+.nav-sub-item i {
+  font-size: 15px;
+}
+
+.nav-sub-item span {
+  font-size: 14px;
+}
+
+
+//Sidebar parent 
+.sidebar-parent {
+  width: 100%;
+  min-height: 46px;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 10px 14px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--sidebar-text);
+
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  box-shadow: none;
+}
+
+.sidebar-parent i:first-child {
+  font-size: 17px;
+  width: 20px;
+  text-align: center;
+}
+
+.sidebar-parent .menu-arrow {
+  width: auto;
+  margin-left: auto;
+  font-size: 13px;
+}
+
+.sidebar-parent:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+}
+
+.sidebar-parent:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.sidebar-parent:active {
+  background: transparent;
+  color: var(--sidebar-text);
+}
+
+//Submenu
+.sidebar-submenu {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 3px;
+}
+
+.nav-sub-item {
+  padding-left: 49px;
+  min-height: 42px;
+  font-size: 14px;
+}
+
+.nav-sub-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+}
+
+.nav-sub-item.active {
+  background: var(--primary-color);
+  color: white;
+}
+
+-----------------------------
+// Staff Management modals
+------------------------------
+.template-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 24, 40, 0.45);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  z-index: 1050;
+
+  /* Allow the overlay itself to scroll if needed */
+  overflow-y: auto;
+}
+
+
+.template-modal {
+  width: 100%;
+  max-width: 680px;
+
+  /* Important for long forms */
+  max-height: calc(100vh - 48px);
+
+  background: white;
+  border-radius: 12px;
+
+  box-shadow: 0 20px 40px rgba(16, 24, 40, 0.18);
+
+  overflow: hidden;
+
+  /* Keep header/body/footer inside the modal */
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Modal Header */
+
+.template-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  padding: 20px 24px;
+
+  border-bottom: 1px solid #eaecf0;
+
+  flex-shrink: 0;
+}
+
+
+/* Modal Body */
+
+.template-modal-body {
+  padding: 24px;
+
+  /* THIS makes the long form scroll */
+  overflow-y: auto;
+
+  flex: 1;
+
+  min-height: 0;
+}
+
+
+/* Modal Footer */
+
+.template-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+
+  padding: 16px 24px;
+
+  border-top: 1px solid #eaecf0;
+
+  flex-shrink: 0;
+
+  background: white;
+}
+
+.template-modal-body .form-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #344054;
+  margin-bottom: 5px;
+}
+
+.template-modal-body h5 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #344054;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eaecf0;
+}
+
+// ==================================================
+// GLOBAL RESPONSIVE LAYOUT
+// ==================================================
+
+.header-left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.mobile-menu-button {
+  display: none;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  margin-right: 10px;
+  border: 1px solid #e4e7ec;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #344054;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mobile-menu-button:hover {
+  background: #f9fafb;
+}
+
+.sidebar-mobile-header {
+  display: none;
+}
+
+.mobile-sidebar-overlay {
+  display: none;
+}
+
+
+// ==================================================
+// TABLET
+// ==================================================
+
+@media (max-width: 991.98px) {
+  .sidebar {
+    width: 230px;
+    padding: 20px 14px;
+  }
+
+  .header {
+    padding: 0 24px;
+  }
+
+  .page-content,
+  .dashboard {
+    padding: 24px;
+  }
+
+  .management-card-header {
+    padding: 18px 20px;
+  }
+
+  .management-filters {
+    padding: 14px 20px;
+  }
+}
+
+
+// ==================================================
+// MOBILE
+// ==================================================
+
+@media (max-width: 767.98px) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+
+  .app-layout {
+    width: 100%;
+    min-height: 100vh;
+    display: block;
+    position: relative;
+  }
+
+  // Sidebar becomes an off-canvas drawer.
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1100;
+
+    width: min(280px, 82vw);
+    min-height: 100vh;
+
+    padding: 16px 14px;
+
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+
+    overflow-y: auto;
+    box-shadow: 8px 0 28px rgba(16, 24, 40, 0.18);
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-mobile-header {
+    min-height: 34px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .sidebar-mobile-close {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--sidebar-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  .sidebar-mobile-close:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .sidebar-brand {
+    padding: 4px 8px 20px;
+  }
+
+  .salon-logo {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 10px;
+  }
+
+  .salon-name {
+    font-size: 16px;
+  }
+
+  .mobile-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1090;
+    background: rgba(16, 24, 40, 0.45);
+  }
+
+  .mobile-sidebar-open .mobile-sidebar-overlay {
+    display: block;
+  }
+
+  .main-area {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .header {
+    width: 100%;
+    height: 64px;
+    padding: 0 14px;
+  }
+
+  .header h1 {
+    font-size: 18px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-menu-button {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .header-user-button {
+    padding: 4px 2px 4px 6px;
+    gap: 5px;
+  }
+
+  .header-user-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .header-user-name {
+    font-size: 13px;
+  }
+
+  .page-content,
+  .dashboard {
+    width: 100%;
+    min-width: 0;
+    padding: 20px 14px;
+  }
+
+  .page-heading {
+    margin-bottom: 18px;
+    gap: 12px;
+  }
+
+  .page-heading h2 {
+    font-size: 24px;
+  }
+
+  .page-heading p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  // Common cards should never create page-level horizontal overflow.
+  .service-card,
+  .service-list-card,
+  .service-management-card,
+  .attendance-card,
+  .stat-card {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  // Tables keep their natural minimum width and scroll inside
+  // their own .table-responsive wrapper.
+  .table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-responsive > table {
+    min-width: 720px;
+  }
+
+  // Filters stack instead of becoming squeezed.
+  .management-filters {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .management-filters .form-select,
+  .management-filters .search-box {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .management-card-header {
+    padding: 16px 14px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .management-card-header .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .service-management-tabs {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .management-tab {
+    flex-shrink: 0;
+  }
+
+  .service-card {
+    padding: 18px 14px;
+  }
+
+  .service-row {
+    grid-template-columns: 1fr;
+  }
+
+  .amount-section {
+    max-width: 100%;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+  }
+
+  .template-modal-overlay {
+    padding: 10px;
+    align-items: center;
+  }
+
+  .template-modal {
+    max-width: 100%;
+    max-height: calc(100vh - 20px);
+  }
+
+  .template-modal-header {
+    padding: 16px;
+  }
+
+  .template-modal-body {
+    padding: 16px;
+  }
+
+  .template-modal-footer {
+    padding: 12px 16px;
+  }
+}
+
+
+// ==================================================
+// SMALL MOBILE
+// ==================================================
+
+@media (max-width: 479.98px) {
+  .header {
+    height: 60px;
+    padding: 0 10px;
+  }
+
+  .mobile-menu-button {
+    width: 36px;
+    height: 36px;
+    margin-right: 7px;
+  }
+
+  .header h1 {
+    font-size: 17px;
+  }
+
+  .header-user-name {
+    display: none;
+  }
+
+  .page-content,
+  .dashboard {
+    padding: 16px 10px;
+  }
+
+  .page-heading h2 {
+    font-size: 22px;
+  }
+
+  .management-table th,
+  .management-table td {
+    padding: 12px 14px;
+  }
+}
+
+
+/* =========================================================
+   APPOINTMENTS
+   ========================================================= */
+
+.appointments-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+
+  h2 {
+    margin-bottom: 4px;
+  }
+}
+
+.appointments-new-button {
+  flex-shrink: 0;
+}
+
+.appointments-filter-card {
+  border: 1px solid #eaecf0;
+  border-radius: 12px;
+}
+
+.appointments-result-count {
+  margin-bottom: 16px;
+  color: #667085;
+  font-size: 14px;
+}
+
+/* Appointment Grid */
+
+.appointments-grid {
+  margin-bottom: 8px;
+}
+
+/* Appointment Card */
+
+.appointment-card {
+  height: 100%;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #eaecf0;
+  border-top: 3px solid var(--primary-color, #344054);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.05);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(16, 24, 40, 0.09);
+    border-color: var(--primary-color, #344054);
+  }
+}
+
+/* Card Header */
+
+.appointment-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.appointment-time {
+  color: var(--primary-color, #344054);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Status */
+
+.appointment-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.appointment-status.confirmed {
+  color: #067647;
+  background: #ecfdf3;
+}
+
+.appointment-status.scheduled {
+  color: #175cd3;
+  background: #eff8ff;
+}
+
+.appointment-status.in-progress {
+  color: #b54708;
+  background: #fffaeb;
+}
+
+.appointment-status.completed {
+  color: #027a48;
+  background: #ecfdf3;
+}
+
+.appointment-status.cancelled {
+  color: #b42318;
+  background: #fef3f2;
+}
+
+.appointment-status.no-show {
+  color: #6941c6;
+  background: #f9f5ff;
+}
+
+/* Customer */
+
+.appointment-customer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.appointment-avatar {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-color, #344054);
+  background: var(--secondary-color, #f4f6f5);
+  border-radius: 50%;
+  font-size: 18px;
+}
+
+.appointment-customer-info {
+  min-width: 0;
+
+  h5 {
+    margin: 0 0 3px;
+    color: #17202a;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  span {
+    color: #667085;
+    font-size: 12px;
+  }
+}
+
+/* Details */
+
+.appointment-details {
+  padding: 14px 0;
+  border-top: 1px solid #f2f4f7;
+  border-bottom: 1px solid #f2f4f7;
+  flex: 1;
+}
+
+.appointment-detail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  span {
+    display: flex;
+    align-items: center;
+    color: #667085;
+    font-size: 12px;
+
+    i {
+      width: 18px;
+      color: var(--primary-color, #344054);
+    }
+  }
+
+  strong {
+    color: #344054;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: right;
+  }
+}
+
+/* Actions */
+
+.appointment-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+
+  .btn {
+    flex: 1;
+  }
+}
+
+/* Empty State */
+
+.appointments-empty {
+  padding: 60px 20px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #eaecf0;
+  border-radius: 12px;
+
+  > i {
+    color: #98a2b3;
+    font-size: 42px;
+  }
+
+  h5 {
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+
+  p {
+    margin-bottom: 18px;
+    color: #667085;
+  }
+}
+
+/* Pagination */
+
+.appointments-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.appointments-page-size {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #667085;
+  font-size: 14px;
+
+  .form-select {
+    width: 75px;
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 767.98px) {
+  .appointments-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .appointments-new-button {
+    width: 100%;
+  }
+
+  .appointments-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .appointments-page-size {
+    width: 100%;
+  }
+
+  .appointment-card {
+    padding: 16px;
+  }
+}
+
+/* =========================================================
+   APPOINTMENT MODAL
+   ========================================================= */
+
+.appointment-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1055;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(16, 24, 40, 0.55);
+}
+
+.appointment-modal {
+  width: 100%;
+  max-width: 850px;
+  max-height: calc(100vh - 40px);
+
+  display: flex;
+  flex-direction: column;
+
+  background: #ffffff;
+  border-radius: 14px;
+
+  box-shadow: 0 20px 50px rgba(16, 24, 40, 0.2);
+
+  overflow: hidden;
+}
+
+/* Modal Header */
+
+.appointment-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 18px 22px;
+
+  border-bottom: 1px solid #eaecf0;
+}
+
+.appointment-modal-header h4 {
+  margin: 0;
+  color: #17202a;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.appointment-modal-header p {
+  margin: 4px 0 0;
+  color: #667085;
+  font-size: 13px;
+}
+
+.appointment-modal-close {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 0;
+  border-radius: 8px;
+
+  background: transparent;
+  color: #667085;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.appointment-modal-close:hover {
+  background: #f2f4f7;
+  color: #344054;
+}
+
+/* Modal Body */
+
+.appointment-modal-body {
+  flex: 1;
+
+  padding: 22px;
+
+  overflow-y: auto;
+}
+
+/* Form Sections */
+
+.appointment-form-section {
+  margin-bottom: 24px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  h6 {
+    display: flex;
+    align-items: center;
+
+    margin: 0 0 16px;
+
+    color: #344054;
+    font-size: 14px;
+    font-weight: 600;
+
+    i {
+      color: var(--primary-color, #344054);
+    }
+  }
+
+  .form-label {
+    margin-bottom: 6px;
+
+    color: #344054;
+    font-size: 13px;
+    font-weight: 500;
+
+    span {
+      color: #d92d20;
+    }
+  }
+}
+
+/* Payment Summary */
+
+.appointment-payment-summary {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+
+  margin-top: 18px;
+
+  border: 1px solid #eaecf0;
+  border-radius: 10px;
+  overflow: hidden;
+
+  background: #f9fafb;
+}
+
+.appointment-payment-summary > div {
+  padding: 12px;
+
+  border-right: 1px solid #eaecf0;
+}
+
+.appointment-payment-summary > div:last-child {
+  border-right: 0;
+}
+
+.appointment-payment-summary span {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #667085;
+  font-size: 11px;
+}
+
+.appointment-payment-summary strong {
+  color: #344054;
+  font-size: 14px;
+}
+
+.appointment-payment-summary .total {
+  background: var(--secondary-color, #f4f6f5);
+}
+
+.appointment-payment-summary .total strong {
+  color: var(--primary-color, #344054);
+}
+
+.appointment-payment-summary .balance {
+  background: #f9fafb;
+}
+
+.appointment-payment-summary .balance strong {
+  color: #b54708;
+}
+
+/* Modal Footer */
+
+.appointment-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+
+  padding: 16px 22px;
+
+  border-top: 1px solid #eaecf0;
+  background: #ffffff;
+}
+
+/* View Mode */
+
+.appointment-modal input:disabled,
+.appointment-modal select:disabled,
+.appointment-modal textarea:disabled {
+  background-color: #f9fafb;
+  color: #344054;
+  opacity: 1;
+  cursor: default;
+}
+
+/* Mobile */
+
+@media (max-width: 767.98px) {
+  .appointment-modal-overlay {
+    align-items: flex-start;
+
+    padding: 10px;
+  }
+
+  .appointment-modal {
+    max-height: calc(100vh - 20px);
+
+    border-radius: 12px;
+  }
+
+  .appointment-modal-header {
+    padding: 16px;
+  }
+
+  .appointment-modal-body {
+    padding: 16px;
+  }
+
+  .appointment-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 22px;
+  border-top: 1px solid #eaecf0;
+  background: #ffffff;
+}
+
+.appointment-modal-footer .btn {
+  min-width: 110px;
+}
+  .appointment-payment-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .appointment-payment-summary > div {
+    border-right: 1px solid #eaecf0;
+    border-bottom: 1px solid #eaecf0;
+  }
+
+  .appointment-payment-summary > div:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .appointment-payment-summary > div:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+}
+
+.appointment-modal > form {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.appointment-modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.appointment-modal-footer {
+  flex-shrink: 0;
+}

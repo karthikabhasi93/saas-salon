@@ -1,0 +1,126 @@
+/* =========================================================
+   SERVICES MODULE
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   Service Item Row
+   Desktop: all fields stay in one row
+   --------------------------------------------------------- */
+
+.service-item-row {
+  display: grid;
+  grid-template-columns:
+    minmax(145px, 1.15fr)
+    minmax(155px, 1.25fr)
+    minmax(145px, 1.15fr)
+    minmax(120px, 0.9fr)
+    minmax(90px, 0.7fr)
+    minmax(85px, 0.65fr)
+    42px;
+  gap: 12px;
+  align-items: end;
+}
+
+.service-field {
+  min-width: 0;
+}
+
+.service-field .form-label {
+  display: block;
+  margin-bottom: 6px;
+  white-space: nowrap;
+}
+
+.service-category-field .text-danger {
+  font-size: 10px;
+}
+
+.service-amount {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  color: #344054;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.service-price-field input:disabled {
+  background-color: #f2f4f7;
+  color: #344054;
+  opacity: 1;
+  cursor: default;
+}
+
+.service-delete-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-delete-label {
+  visibility: hidden;
+}
+
+.service-delete-field .delete-service {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+}
+
+/* ---------------------------------------------------------
+   Services Page
+   --------------------------------------------------------- */
+
+.service-list-card {
+  background: #ffffff;
+  border: 1px solid #eaecf0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.service-table th {
+  white-space: nowrap;
+}
+
+.service-table td {
+  vertical-align: middle;
+}
+
+.customer-name {
+  font-weight: 600;
+}
+
+.service-names {
+  max-width: 260px;
+}
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 1199.98px) {
+  .service-item-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991.98px) {
+  .service-item-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .service-item-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .service-delete-field {
+    align-items: flex-start;
+  }
+
+  .compact-service-items .service-item {
+    padding: 14px;
+  }
+}

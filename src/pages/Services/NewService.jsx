@@ -1,5 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import axios from 'axios'
+import '../../styles/service.scss'
 
 function NewService() {
   const navigate = useNavigate()
@@ -19,6 +21,7 @@ function NewService() {
 
   const [selectedServices, setSelectedServices] = useState([
     {
+      categoryId: '',
       serviceId: '',
       name: '',
       amount: 0,
@@ -40,110 +43,62 @@ function NewService() {
   const [paymentMode, setPaymentMode] = useState('')
   const [transactionId, setTransactionId] = useState('')
   const [notes, setNotes] = useState('')
-  const [discount, setDiscount] = useState(0)
+  const [discount, setDiscount] = useState('')
+  const [taxRate, setTaxRate] = useState('')
 
 
   // --------------------------------------------------
-  // Temporary Service Catalog
+  // Service Categories
   // --------------------------------------------------
 
-  // Later this will come from Python API.
+  const [categories, setCategories] = useState([])
+  const [categoryLoading, setCategoryLoading] = useState(false)
+  const [categoryError, setCategoryError] = useState('')
 
-  const availableServices = [
-    {
-      id: 1,
-      name: 'Hair Cut',
-      price: 500,
-    },
-    {
-      id: 2,
-      name: 'Hair Spa',
-      price: 1200,
-    },
-    {
-      id: 3,
-      name: 'Facial',
-      price: 800,
-    },
-    {
-      id: 4,
-      name: 'Hair Coloring',
-      price: 2000,
-    },
-    {
-      id: 5,
-      name: 'Pedicure',
-      price: 700,
-    },
-    {
-      id: 6,
-      name: 'Manicure',
-      price: 600,
-    },
-  ]
+  useEffect(() => {
+    const loadCategories = async () => {
+      try {
+        setCategoryLoading(true)
+        setCategoryError('')
 
+        const response = await axios.get(
+          'http://localhost:8000/api/v1/service-categories'
+        )
 
-  // --------------------------------------------------
-  // Temporary Employee List
-  // --------------------------------------------------
-
-  // Later this will come from Python API.
-
-  const providers = [
-    {
-      id: 1,
-      name: 'Priya',
-    },
-    {
-      id: 2,
-      name: 'Anjali',
-    },
-    {
-      id: 3,
-      name: 'Meera',
-    },
-  ]
-
-
-  // --------------------------------------------------
-  // Service Change
-  // --------------------------------------------------
-
-  const handleServiceChange = (index, serviceId) => {
-    const service = availableServices.find(
-      (item) => item.id === Number(serviceId)
-    )
-
-    const updatedServices = [...selectedServices]
-
-    updatedServices[index] = {
-      ...updatedServices[index],
-
-      serviceId: service ? service.id : '',
-      name: service ? service.name : '',
-      amount: service ? service.price : 0,
+        setCategories(response.data || [])
+      } catch (error) {
+        console.error('Failed to load service categories:', error)
+        setCategoryError('Unable to load service categories.')
+      } finally {
+        setCategoryLoading(false)
+      }
     }
 
-    setSelectedServices(updatedServices)
-  }
+    loadCategories()
+  }, [])
+
+
+  // Service and provider APIs will be connected in the next step.
+  const availableServices = []
+  const providers = []
 
 
   // --------------------------------------------------
-  // Provider Change
+  // Category Change
   // --------------------------------------------------
 
-  const handleProviderChange = (index, providerId) => {
-    const provider = providers.find(
-      (item) => item.id === Number(providerId)
-    )
-
+  const handleCategoryChange = (index, categoryId) => {
     const updatedServices = [...selectedServices]
 
     updatedServices[index] = {
       ...updatedServices[index],
-
-      providerId: provider ? provider.id : '',
-      providerName: provider ? provider.name : '',
+      categoryId,
+      serviceId: '',
+      name: '',
+      amount: 0,
+      providerId: '',
+      providerName: '',
+      serviceAmount: '',
     }
 
     setSelectedServices(updatedServices)
@@ -191,6 +146,7 @@ function NewService() {
       ...selectedServices,
 
       {
+        categoryId: '',
         serviceId: '',
         name: '',
         amount: 0,
@@ -244,10 +200,21 @@ function NewService() {
   )
 
 
-  const totalAmount = Math.max(
-    subtotal - Number(discount || 0),
+  const discountAmount = Math.min(
+  Number(discount || 0),
+  subtotal
+  )
+
+  const taxableAmount = Math.max(
+    subtotal - discountAmount,
     0
   )
+
+  const taxAmount =
+    taxableAmount * (Number(taxRate || 0) / 100)
+
+  const totalAmount =
+    taxableAmount + taxAmount
 
 
   // --------------------------------------------------
@@ -275,6 +242,8 @@ function NewService() {
       discount: Number(discount),
 
       subtotal,
+      taxRate: Number(taxRate || 0),
+      taxAmount,
 
       totalAmount,
 
@@ -286,27 +255,9 @@ function NewService() {
     }
 
 
-    // Temporary local storage.
-    // This will later be replaced with
-    // Python REST API.
-
-    const existingRecords = JSON.parse(
-      localStorage.getItem('serviceRecords') || '[]'
-    )
-
-
-    localStorage.setItem(
-      'serviceRecords',
-      JSON.stringify([
-        newRecord,
-        ...existingRecords,
-      ])
-    )
-
-
-    // Return to service records.
-
-    navigate('/services')
+    // API integration will be added after the service-record
+    // endpoint is finalized.
+    console.log('Service record prepared:', newRecord)
   }
 
 
@@ -315,7 +266,10 @@ function NewService() {
   // --------------------------------------------------
 
   return (
-    <main className="page-content">
+    <>
+
+
+      <main className="page-content">
 
 
       {/* Page Header */}
@@ -411,7 +365,7 @@ function NewService() {
             <h4>Services</h4>
 
 
-            <div className="service-items">
+            <div className="service-items compact-service-items">
 
 
               {selectedServices.map((service, index) => (
@@ -421,12 +375,59 @@ function NewService() {
                   key={index}
                 >
 
-                  <div className="row g-3">
+                  <div className="service-item-row">
+
+
+                    {/* Category */}
+
+                    <div className="service-field service-category-field">
+
+                      <label className="form-label">
+                        Category
+                      </label>
+
+                      <select
+                        className="form-select"
+                        value={service.categoryId}
+                        onChange={(event) =>
+                          handleCategoryChange(
+                            index,
+                            event.target.value
+                          )
+                        }
+                        disabled={categoryLoading}
+                        required
+                      >
+                        <option value="">
+                          {categoryLoading
+                            ? 'Loading categories...'
+                            : 'Select category'}
+                        </option>
+
+                        {categories
+                          .filter((category) => category.is_active !== false)
+                          .map((category) => (
+                            <option
+                              key={category.id}
+                              value={category.id}
+                            >
+                              {category.name}
+                            </option>
+                          ))}
+                      </select>
+
+                      {categoryError && (
+                        <div className="text-danger small mt-1">
+                          {categoryError}
+                        </div>
+                      )}
+
+                    </div>
 
 
                     {/* Service */}
 
-                    <div className="col-lg-3 col-md-6">
+                    <div className="service-field service-name-field">
 
                       <label className="form-label">
                         Service
@@ -435,12 +436,8 @@ function NewService() {
                       <select
                         className="form-select"
                         value={service.serviceId}
-                        onChange={(event) =>
-                          handleServiceChange(
-                            index,
-                            event.target.value
-                          )
-                        }
+                        disabled={!service.categoryId}
+                        onChange={() => {}}
                         required
                       >
 
@@ -469,7 +466,7 @@ function NewService() {
 
                     {/* Provider */}
 
-                    <div className="col-lg-3 col-md-6">
+                    <div className="service-field service-provider-field">
 
                       <label className="form-label">
                         Provider
@@ -478,12 +475,8 @@ function NewService() {
                       <select
                         className="form-select"
                         value={service.providerId}
-                        onChange={(event) =>
-                          handleProviderChange(
-                            index,
-                            event.target.value
-                          )
-                        }
+                        disabled
+                        onChange={() => {}}
                         required
                       >
 
@@ -512,16 +505,18 @@ function NewService() {
 
                     {/* Employee Amount */}
 
-                    <div className="col-lg-2 col-md-6">
+                    <div className="service-field service-price-field">
 
                       <label className="form-label">
                         Service Amount
                       </label>
 
                       <input
-                        type="number"
+                        type="text"
                         min="0"
                         className="form-control"
+                        disabled
+                        readOnly
                         value={
                           service.serviceAmount
                         }
@@ -538,7 +533,7 @@ function NewService() {
 
                     {/* Tip */}
 
-                    <div className="col-lg-2 col-md-6">
+                    <div className="service-field service-tip-field">
 
                       <label className="form-label">
                         Tip
@@ -562,7 +557,7 @@ function NewService() {
 
                     {/* Customer Service Amount */}
 
-                    <div className="col-lg-1 col-md-6">
+                    <div className="service-field service-total-field">
 
                       <label className="form-label">
                         Amount
@@ -583,7 +578,11 @@ function NewService() {
 
                     {/* Delete */}
 
-                    <div className="col-lg-1 col-md-6 d-flex align-items-end">
+                    <div className="service-field service-delete-field">
+
+                      <label className="form-label service-delete-label">
+                        &nbsp;
+                      </label>
 
                       {selectedServices.length > 1 && (
 
@@ -767,6 +766,33 @@ function NewService() {
 
             </div>
 
+          {/* Tax */}
+            <div className="amount-row">
+              <span>Tax (%)</span>
+
+              <div className="tax-input-wrapper">
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  className="form-control tax-input"
+                  value={taxRate}
+                  onChange={(event) =>
+                    setTaxRate(event.target.value)
+                  }
+                />
+
+                <span>%</span>
+              </div>
+            </div>
+
+            <div className="amount-row">
+              <span>Tax Amount</span>
+
+              <strong>
+                ₹{taxAmount.toFixed(2)}
+              </strong>
+            </div>
 
             {/* Total */}
 
@@ -802,6 +828,13 @@ function NewService() {
               Cancel
             </button>
 
+            <button
+              type="button"
+              className="btn btn-warning"
+            >
+              <i></i>
+              Send/Print Bill
+            </button>
 
             <button
               type="submit"
@@ -821,7 +854,8 @@ function NewService() {
 
       </div>
 
-    </main>
+      </main>
+    </>
   )
 }
 
